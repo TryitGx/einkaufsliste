@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
+    <title>Einkaufsliste</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container list-view">
+        <header class="list-header">
+            <button class="back-btn" id="backBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+            <h1 id="listTitle">Einkaufsliste</h1>
+            <button class="menu-btn" id="menuBtn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="1"></circle>
+                    <circle cx="12" cy="5" r="1"></circle>
+                    <circle cx="12" cy="19" r="1"></circle>
+                </svg>
+            </button>
+        </header>
+
+        <main class="list-content">
+            <div class="add-product-section">
+                <div class="add-product-input-wrapper">
+                    <input type="text" id="productInput" placeholder="Produkt hinzufügen..." autocomplete="off">
+                    <button class="add-btn" id="addProductBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                    <button class="add-btn camera-btn" id="cameraBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                    </button>
+                </div>
+                <div class="category-selector" id="categorySelector"></div>
+            </div>
+
+            <div class="products-container" id="productsContainer"></div>
+
+            <div class="empty-state" id="emptyState">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#C7C7CC" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Diese Liste ist noch leer</p>
+                <span>Füge Produkte hinzu, um loszulegen</span>
+            </div>
+        </main>
+
+        <footer class="list-footer">
+            <button class="share-btn" id="shareBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                Liste teilen
+            </button>
+        </footer>
+    </div>
+
+    <!-- Kamera Auswahl -->
+    <div class="modal-overlay" id="cameraModal">
+        <div class="modal action-sheet">
+            <div class="action-sheet-item" id="galleryAction">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                </svg>
+                Aus Galerie auswählen
+            </div>
+            <div class="action-sheet-item" id="photoAction">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Foto aufnehmen
+            </div>
+            <div class="action-sheet-cancel" id="cancelCamera">Abbrechen</div>
+        </div>
+    </div>
+
+    <!-- Foto Vorschau -->
+    <div class="modal-overlay" id="imagePreviewModal">
+        <div class="modal">
+            <div class="modal-header"><h2>Produkt mit Foto</h2></div>
+            <div class="modal-body">
+                <img id="previewImg" src="" alt="Vorschau" style="width:100%;border-radius:12px;margin-bottom:16px;max-height:200px;object-fit:cover;">
+                <div class="input-group">
+                    <label for="imageProductName">Name des Produkts</label>
+                    <input type="text" id="imageProductName" placeholder="z.B. Eier" autocomplete="off">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="cancelImagePreview">Abbrechen</button>
+                <button class="btn btn-confirm" id="confirmImageProduct">Zur Liste hinzufügen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Foto Vollbild -->
+    <div class="modal-overlay" id="photoViewModal">
+        <div class="modal">
+            <div class="modal-header"><h2 id="photoViewTitle">Foto</h2></div>
+            <div class="modal-body" style="padding:0 16px 16px;">
+                <img id="photoViewImg" src="" alt="Produktfoto" style="width:100%;border-radius:12px;max-height:400px;object-fit:contain;">
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-confirm" id="closePhotoView">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" style="display:none">
+    <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none">
+
+    <!-- Menü -->
+    <div class="modal-overlay" id="menuModal">
+        <div class="modal action-sheet">
+            <div class="action-sheet-item" id="editCategoriesAction">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"></path>
+                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+                Kategorien bearbeiten
+            </div>
+            <div class="action-sheet-item" id="renameListAction">Liste umbenennen</div>
+            <div class="action-sheet-item" id="clearListAction">Alle Produkte löschen</div>
+            <div class="action-sheet-item danger" id="deleteListAction">Liste löschen</div>
+            <div class="action-sheet-cancel" id="cancelMenu">Abbrechen</div>
+        </div>
+    </div>
+
+    <!-- Kategorien bearbeiten -->
+    <div class="modal-overlay" id="editCategoriesModal">
+        <div class="modal">
+            <div class="modal-header"><h2>Kategorien bearbeiten</h2></div>
+            <div class="modal-body">
+                <div id="categoriesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;max-height:300px;overflow-y:auto;"></div>
+                <div class="input-group">
+                    <label for="newCategoryName">Neue Kategorie hinzufügen</label>
+                    <div style="display:flex;gap:8px;">
+                        <input type="text" id="newCategoryName" placeholder="z.B. Getränke" autocomplete="off" style="flex:1;padding:12px 14px;border:1px solid var(--border);border-radius:var(--radius);font-size:16px;outline:none;">
+                        <button class="btn btn-confirm" id="addCategoryBtn" style="padding:12px 16px;flex-shrink:0;">+</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-confirm" id="closeEditCategories">Fertig</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Umbenennen -->
+    <div class="modal-overlay" id="renameModal">
+        <div class="modal">
+            <div class="modal-header"><h2>Liste umbenennen</h2></div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="renameInput">Neuer Name</label>
+                    <input type="text" id="renameInput" placeholder="Name eingeben" autocomplete="off">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="cancelRename">Abbrechen</button>
+                <button class="btn btn-confirm" id="confirmRename">Speichern</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bestätigung -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header"><h2 id="confirmTitle">Bestätigung</h2></div>
+            <div class="modal-body"><p id="confirmMessage">Bist du sicher?</p></div>
+            <div class="modal-footer">
+                <button class="btn btn-cancel" id="cancelConfirm">Abbrechen</button>
+                <button class="btn btn-danger" id="confirmAction">Löschen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teilen -->
+    <div class="modal-overlay" id="shareModal">
+        <div class="modal">
+            <div class="modal-header"><h2>Liste teilen</h2></div>
+            <div class="modal-body">
+                <p class="share-info">Teile diesen Link mit deiner Familie:</p>
+                <div class="share-link-container">
+                    <input type="text" id="shareLink" readonly>
+                    <button class="copy-btn" id="copyLinkBtn">Kopieren</button>
+                </div>
+                <p class="copy-feedback" id="copyFeedback">Link kopiert!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-confirm" id="closeShareModal">Fertig</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>

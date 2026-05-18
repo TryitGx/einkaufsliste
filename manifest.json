@@ -1,0 +1,26 @@
+{
+    "name": "Einkaufsliste",
+    "short_name": "Einkaufsliste",
+    "description": "Organisiere deine Einkäufe einfach und schnell",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "background_color": "#F2F2F7",
+    "theme_color": "#ffffff",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 512 512'><rect fill='%23007AFF' width='512' height='512' rx='100'/><g transform='translate(106,106) scale(1.25)'><circle cx='72' cy='168' r='12' fill='white'/><circle cx='160' cy='168' r='12' fill='white'/><path d='M8 8h32l21.44 107.12a16 16 0 0 0 15.84 12.88h77.76a16 16 0 0 0 15.84-12.88L192 48H48' fill='none' stroke='white' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "data:image/svg+xml,<svg xmlns='[w3.org](http://www.w3.org/2000/svg)' viewBox='0 0 192 192'><rect fill='%23007AFF' width='192' height='192' rx='40'/><g transform='translate(36,36) scale(0.5)'><circle cx='72' cy='168' r='12' fill='white'/><circle cx='160' cy='168' r='12' fill='white'/><path d='M8 8h32l21.44 107.12a16 16 0 0 0 15.84 12.88h77.76a16 16 0 0 0 15.84-12.88L192 48H48' fill='none' stroke='white' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": ["shopping", "utilities"],
+    "lang": "de"
+}
